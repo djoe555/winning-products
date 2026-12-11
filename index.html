@@ -40,6 +40,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .top h1 span{color:var(--red)}
 .top p{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .run{flex:none;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
+.hbtns{display:flex;gap:8px;flex:none}.run.add{background:var(--red);color:#fff;border:0;cursor:pointer}.run.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--ink)}
+@media(max-width:480px){.top .wrap{flex-wrap:wrap}.hbtns{width:100%}.hbtns>*{flex:1;justify-content:center}}
 .demo{background:#fff1b8;color:#3d3200;padding:10px 0;font-size:14px}
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
 .kpis div{padding:14px 12px;border-inline-end:1px solid var(--line)}.kpis div:last-child{border:0}
@@ -47,9 +49,25 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .kpis span{font-size:12.5px;color:var(--muted)}
 @media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 </style>
-<header class="top"><div class="wrap"><div><h1>Winning <span>Products</span></h1><p id="meta">Chargement…</p></div><a class="run" id="run" href="#" target="_blank" rel="noopener">Nouvelle analyse</a></div></header>
-<div class="demo" id="demo" hidden><div class="wrap">Données de démonstration : ajoute ta clé Keepa dans GitHub pour lancer de vraies analyses.</div></div>
+<header class="top"><div class="wrap"><div><h1>Winning <span>Products</span></h1><p id="meta">Chargement…</p></div><div class="hbtns"><button class="run add" id="add">+ Ajouter</button><a class="run ghost" id="run" href="#" target="_blank" rel="noopener">Analyse Keepa</a></div></div></header>
+<div class="demo" id="demo" hidden><div class="wrap">Ces produits sont des exemples. <b>Mode gratuit :</b> touche « + Ajouter », recopie les chiffres d'une page Amazon, et l'appli calcule le score et ton prix d'achat max.</div></div>
 <div class="wrap"><div class="kpis" id="kpis"></div></div>
+<style>
+.sz{padding:22px 0 6px}
+.sz h2{font-size:clamp(24px,6vw,34px)}.sz>p{margin:6px 0 0;color:var(--muted);font-size:14.5px;max-width:65ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:14px}
+.szl{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:0 24px}
+.szi{padding:16px 0;border-bottom:1px solid var(--line)}
+.szi h3{font-size:17px;font-stretch:100%;line-height:1.3}
+.szi p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.szi .mets{grid-template-columns:repeat(3,minmax(0,1fr))}
+.szi .lk{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.szi .lk a,.szi .lk button{min-height:40px;padding:0 12px;display:inline-flex;align-items:center;border:1px solid var(--ink);background:var(--bg);color:var(--ink);text-decoration:none;font-weight:700;font-size:13.5px;cursor:pointer}
+.szi .lk a.p{background:var(--ink);color:var(--bg)}
+.szi .warn{color:var(--red);font-size:13px;margin-top:6px}
+</style>
+<section class="wrap sz" id="saison"></section>
+
 
 <style>
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
@@ -114,47 +132,104 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 </style>
 <footer class="wrap how"><h2>Comment c'est calculé</h2><div id="how"></div></footer>
 
+<style>
+.frm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 12px;margin-top:14px}
+.frm label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted)}
+.frm label.w{grid-column:1/-1}
+.frm input,.frm select{min-height:46px;border:1px solid var(--line);background:var(--soft);padding:0 12px;border-radius:0;color:var(--ink);width:100%}
+.frm small{font-size:12px;line-height:1.35}
+.frm .ck{flex-direction:row;align-items:center;gap:10px;grid-column:1/-1;color:var(--ink);font-size:15px;min-height:44px}
+.frm .ck input{width:22px;min-height:22px;accent-color:var(--red)}
+.live{display:flex;gap:14px;align-items:center;padding:14px;margin-top:16px;background:var(--soft);border-left:4px solid var(--red)}
+.live .k{font-size:13px;color:var(--muted)}.live .k b{display:block;font-size:22px;color:var(--ok);font-stretch:112%}
+.help{margin-top:14px;font-size:13.5px;color:var(--muted)}.help summary{cursor:pointer;color:var(--ink);font-weight:700;min-height:40px;display:flex;align-items:center}
+.help li{margin:4px 0}
+.mine{font-size:11px;font-weight:800;background:var(--red);color:#fff;padding:1px 6px;margin-right:6px;vertical-align:2px}
+.err{color:var(--red);font-size:14px;margin-top:10px}
+</style>
 <script>
 {
 const REPO="djoe555/winning-products";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const eur=(v,d=2)=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ | /g," ")+" €";
-const int=v=>v==null?"—":Number(v).toLocaleString("fr-FR").replace(/ | /g," ");
+const eur=(v,d=2)=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ | /g," ")+" €";
+const int=v=>v==null?"—":Number(v).toLocaleString("fr-FR").replace(/ | /g," ");
+const r2=v=>Math.round(v*100)/100;
 const LABEL={demand:"Demande",trend:"Tendance",competition:"Concurrence",sellers:"Vendeurs",price_fit:"Prix",weight:"Poids"};
-let D=null,cat="Toutes",open=null;
+// Réglages par défaut (identiques à config.json) : l'appli marche même sans analyse Keepa.
+const DEFAULT={demo:true,domain:"FR",generated_at:null,
+ categories:["Cuisine et Maison","Sports et Loisirs","Animalerie","Jardin","Bricolage","Auto et Moto","Fournitures de bureau"],
+ filters:{price_min_eur:15,price_max_eur:60,max_sales_rank:30000,min_monthly_sold:100,max_reviews:400,min_rating:4,max_new_offers:12,max_package_weight_g:2000},
+ economics:{vat_rate:.2,referral_fee_rate:.15,fba_fee_eur_by_weight:[[250,3.5],[500,4.2],[1000,5.2],[2000,6.6],[999999,8.5]],ads_rate:.1,target_margin_rate:.25},
+ weights:{demand:.35,trend:.15,competition:.25,sellers:.1,price_fit:.1,weight:.05},
+ risky_keywords:["jouet","enfant","bébé","électrique","batterie","chargeur","cosmétique","crème","sérum","complément","médical","lithium","laser"],products:[]};
+const MINE="Mes produits";
+let D=DEFAULT,mine=[],ALL=[],cat="Toutes",open=null;
 const st={q:"",sort:"score",safe:false,nobrand:false,noamz:false,min:0};
 try{Object.assign(st,JSON.parse(localStorage.getItem("wp-filters")||"{}"))}catch(e){}
+try{mine=JSON.parse(localStorage.getItem("wp-mine")||"[]")}catch(e){mine=[]}
 const save=()=>{try{localStorage.setItem("wp-filters",JSON.stringify(st))}catch(e){}};
+const saveMine=()=>{try{localStorage.setItem("wp-mine",JSON.stringify(mine))}catch(e){}};
 const branded=p=>p.brand&&!/^(generic|générique|sans marque|unbranded)$/i.test(p.brand);
 const color=s=>s>=75?"var(--ok)":s>=60?"var(--ink)":"var(--red)";
 $("run").href=`https://github.com/${REPO}/actions/workflows/analyse.yml`;
 
+// ---- même calcul que finder.py (economics, score, risks)
+function compute(p){
+ const E=D.economics,F=D.filters,W=D.weights;
+ const ht=p.price_eur/(1+E.vat_rate);
+ p.fba_fee_eur=(E.fba_fee_eur_by_weight.find(([l])=>(p.weight_g||1000)<=l)||[0,8.5])[1];
+ const net=ht-(p.price_eur*E.referral_fee_rate+p.fba_fee_eur+p.price_eur*E.ads_rate);
+ p.net_per_sale_eur=r2(net);p.max_buy_cost_eur=r2(Math.max(0,net-ht*E.target_margin_rate));
+ const demand=p.monthly_sold?Math.log10(p.monthly_sold)/4:p.sales_rank?Math.max(0,1-Math.log10(p.sales_rank)/5):0;
+ let trend=.5;if(p.rank_avg90&&p.sales_rank)trend=Math.min(1,Math.max(0,.5+(p.rank_avg90-p.sales_rank)/Math.max(p.rank_avg90,1)));
+ const mid=(F.price_min_eur+F.price_max_eur)/2;
+ const parts={demand:Math.min(Math.max(demand,0),1),trend,
+  competition:1-Math.min((p.reviews||0)/Math.max(F.max_reviews,1),1),
+  sellers:1-Math.min((p.new_offers||0)/Math.max(F.max_new_offers,1),1),
+  price_fit:Math.max(0,1-Math.abs(p.price_eur-mid)/(mid-F.price_min_eur+1e-9)*.6),
+  weight:1-Math.min((p.weight_g||1000)/F.max_package_weight_g,1)};
+ let total=Object.entries(parts).reduce((s,[k,v])=>s+(W[k]||0)*v,0);
+ if(p.amazon_sells)total*=.6;if(p.max_buy_cost_eur<3)total*=.5;
+ p.parts=Object.fromEntries(Object.entries(parts).map(([k,v])=>[k,r2(v)]));p.score=Math.round(1000*total)/10;
+ p.risks=[];const t=(p.title||"").toLowerCase();
+ if(branded(p))p.risks.push(`Marque « ${p.brand} » : ne pas copier, trouver un produit générique équivalent`);
+ const hits=(D.risky_keywords||[]).filter(k=>t.includes(k));if(hits.length)p.risks.push("Certification probable (CE/normes) : "+hits.join(", "));
+ if(p.amazon_sells)p.risks.push("Amazon vend lui-même ce produit");if(p.max_buy_cost_eur<3)p.risks.push("Marge trop faible après frais");
+ return p}
+function merge(){
+ mine.forEach(compute);const ids=new Set(mine.map(p=>p.asin).filter(Boolean));
+ D.products.forEach(p=>p.id=p.id||p.asin);
+ ALL=[...mine,...D.products.filter(p=>!ids.has(p.asin))]}
+
 function rows(){
  const q=st.q.trim().toLowerCase();
- let r=D.products.filter(p=>(cat==="Toutes"||p.category===cat)&&p.score>=st.min&&(!st.safe||!p.risks.length)&&(!st.nobrand||!branded(p))&&(!st.noamz||!p.amazon_sells)&&(!q||p.title.toLowerCase().includes(q)||p.asin.toLowerCase().includes(q)));
+ let r=ALL.filter(p=>(cat==="Toutes"||(cat===MINE?p.mine:p.category===cat))&&p.score>=st.min&&(!st.safe||!p.risks.length)&&(!st.nobrand||!branded(p))&&(!st.noamz||!p.amazon_sells)&&(!q||(p.title||"").toLowerCase().includes(q)||(p.asin||"").toLowerCase().includes(q)));
  const k=st.sort,asc=k==="reviews"||k==="price_eur";
  return r.sort((a,b)=>((a[k]??-1)-(b[k]??-1))*(asc?1:-1))}
 function kpis(){
- const P=D.products,top=P.slice().sort((a,b)=>b.score-a.score).slice(0,10),avg=top.reduce((s,p)=>s+p.score,0)/(top.length||1);
- $("kpis").innerHTML=[[P.length,"produits retenus"],[Math.round(avg),"score moyen du top 10"],[eur(Math.max(0,...P.map(p=>p.max_buy_cost_eur)),0),"meilleur prix d'achat max"],[P.filter(p=>!p.risks.length).length,"sans aucun risque"]].map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join("")}
+ const P=ALL,top=P.slice().sort((a,b)=>b.score-a.score).slice(0,10),avg=top.reduce((s,p)=>s+p.score,0)/(top.length||1);
+ $("kpis").innerHTML=[[P.length,"produits"],[Math.round(avg),"score moyen du top 10"],[eur(Math.max(0,...P.map(p=>p.max_buy_cost_eur)),0),"meilleur prix d'achat max"],[mine.length,"ajoutés par toi"]].map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join("")}
 function cats(){
- const cs=["Toutes",...new Set(D.products.map(p=>p.category))];
+ const cs=["Toutes",...(mine.length?[MINE]:[]),...new Set(D.products.map(p=>p.category))];
+ if(!cs.includes(cat))cat="Toutes";
  $("cats").innerHTML=cs.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}
 function list(){
  const r=rows();$("count").textContent=`${r.length} produit${r.length>1?"s":""}`;
- $("list").innerHTML=r.length?r.map((p,i)=>`<li class="card" data-a="${esc(p.asin)}" tabindex="0" role="button" aria-label="${esc(p.title)}, score ${p.score}">
+ $("list").innerHTML=r.length?r.map(p=>`<li class="card" data-a="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.title)}, score ${p.score}">
   <div class="ring" style="--v:${p.score};--c:${color(p.score)}"><b class="num">${Math.round(p.score)}</b></div>
-  <div><h3>${esc(p.title)}</h3><div class="sub">${esc(p.category)} · ${esc(branded(p)?p.brand:"sans marque")} · ${esc(p.asin)}</div>
-  <div class="mets"><div>Prix<b class="num">${eur(p.price_eur)}</b></div><div>Ventes/mois<b class="num">${int(p.monthly_sold)}</b></div><div>Avis<b class="num">${int(p.reviews)}</b></div><div class="hl">Achat max<b class="num">${eur(p.max_buy_cost_eur)}</b></div></div>
-  ${p.risks.length?`<div class="tags">${p.risks.map(x=>`<span class="tag">${esc(x.split(" :")[0])}</span>`).join("")}</div>`:""}</div></li>`).join(""):`<li class="empty">Aucun produit avec ces filtres.</li>`}
-function sheet(asin){
- const p=D.products.find(x=>x.asin===asin);if(!p)return;open=asin;const E=D.economics;
+  <div><h3>${p.mine?`<span class="mine">À MOI</span>`:""}${esc(p.title)}</h3><div class="sub">${esc(p.category)} · ${esc(branded(p)?p.brand:"sans marque")}${p.asin?" · "+esc(p.asin):""}</div>
+  <div class="mets"><div>Prix<b class="num">${eur(p.price_eur)}</b></div><div>${p.monthly_sold?"Ventes/mois":"Classement"}<b class="num">${int(p.monthly_sold||p.sales_rank)}</b></div><div>Avis<b class="num">${int(p.reviews)}</b></div><div class="hl">Achat max<b class="num">${eur(p.max_buy_cost_eur)}</b></div></div>
+  ${p.risks.length?`<div class="tags">${p.risks.map(x=>`<span class="tag">${esc(x.split(" :")[0])}</span>`).join("")}</div>`:""}</div></li>`).join(""):`<li class="empty">${ALL.length?"Aucun produit avec ces filtres.":"Aucun produit. Touche « + Ajouter » pour analyser ton premier produit gratuitement."}</li>`}
+function showSheet(html,focus){
+ $("sheet").innerHTML=`<button class="x" id="x" aria-label="Fermer">×</button>`+html;
+ $("sheet").hidden=$("scrim").hidden=false;document.body.style.overflow="hidden";$("sheet").scrollTop=0;($(focus)||$("x")).focus();$("x").onclick=close}
+function sheet(id){
+ const p=ALL.find(x=>x.id===id);if(!p)return;open=id;const E=D.economics;
  const ht=p.price_eur/(1+E.vat_rate),com=p.price_eur*E.referral_fee_rate,ads=p.price_eur*E.ads_rate,mg=ht*E.target_margin_rate;
  const amz=D.domain==="FR"?"www.amazon.fr":"www.amazon.com";
- $("sheet").innerHTML=`<button class="x" id="x" aria-label="Fermer">×</button>
- <span class="small muted">${esc(p.category)} · ${esc(p.asin)}</span><h2 id="dt">${esc(p.title)}</h2>
- <div class="small muted">Classement ${int(p.sales_rank)}${p.rank_avg90?` (il y a 90 j : ${int(p.rank_avg90)})`:""} · note ${p.rating}/5 · ${int(p.reviews)} avis · ${p.new_offers} vendeur(s) · ${p.weight_g?int(p.weight_g)+" g":"poids inconnu"}</div>
+ showSheet(`<span class="small muted">${p.mine?"Ajouté par toi · ":""}${esc(p.category)}${p.asin?" · "+esc(p.asin):""}</span><h2 id="dt">${esc(p.title)}</h2>
+ <div class="small muted">Classement ${int(p.sales_rank)}${p.rank_avg90?` (il y a 90 j : ${int(p.rank_avg90)})`:""}${p.monthly_sold?` · ${int(p.monthly_sold)} ventes/mois`:""} · note ${p.rating??"—"}/5 · ${int(p.reviews)} avis · ${p.new_offers??"—"} vendeur(s) · ${p.weight_g?int(p.weight_g)+" g":"poids inconnu"}</div>
  <div class="sec"><h3>Score ${p.score}/100</h3>${Object.entries(p.parts).map(([k,v])=>`<div class="pb"><span>${LABEL[k]||k}</span><i><u style="width:${Math.round(v*100)}%"></u></i><span class="num">${Math.round(v*100)}</span></div>`).join("")}${p.amazon_sells?`<p class="small" style="color:var(--red)">Score réduit : Amazon vend ce produit.</p>`:""}</div>
  <div class="sec"><h3>Ce qu'il te reste sur une vente</h3><table class="eco"><tbody>
   <tr><td>Prix de vente TTC</td><td class="num">${eur(p.price_eur)}</td></tr>
@@ -167,19 +242,147 @@ function sheet(asin){
   <tr class="key"><td>Prix d'achat maximum, livré</td><td class="num">${eur(p.max_buy_cost_eur)}</td></tr></tbody></table>
   <p class="small muted">Estimation : vérifie les frais exacts avec le calculateur FBA d'Amazon Seller Central.</p></div>
  ${p.risks.length?`<div class="sec"><h3>Points d'attention</h3>${p.risks.map(r=>`<p class="small" style="color:var(--red);margin:4px 0">• ${esc(r)}</p>`).join("")}</div>`:""}
- <div class="acts"><a class="p" href="https://${amz}/dp/${encodeURIComponent(p.asin)}" target="_blank" rel="noopener">Voir sur Amazon</a><button id="cp">Copier l'ASIN</button></div>`;
- $("sheet").hidden=$("scrim").hidden=false;document.body.style.overflow="hidden";$("x").focus();
- $("x").onclick=close;$("cp").onclick=()=>{const b=$("cp");(navigator.clipboard?navigator.clipboard.writeText(p.asin):Promise.reject()).then(()=>b.textContent="ASIN copié",()=>b.textContent=p.asin)};
- try{history.replaceState(null,"","#"+asin)}catch(e){}}
-function close(){$("sheet").hidden=$("scrim").hidden=true;document.body.style.overflow="";const c=document.querySelector(`[data-a="${open}"]`);open=null;try{history.replaceState(null,"",location.pathname)}catch(e){};if(c)c.focus()}
+ <div class="acts">${p.asin&&!/^DEMO/.test(p.asin)?`<a class="p" href="https://${amz}/dp/${encodeURIComponent(p.asin)}" target="_blank" rel="noopener">Voir sur Amazon</a><button id="cp">Copier l'ASIN</button>`:""}${p.mine?`<button id="ed">Modifier</button><button id="rm" style="border-color:var(--red);color:var(--red)">Supprimer</button>`:""}</div>`);
+ if($("cp"))$("cp").onclick=()=>{const b=$("cp");(navigator.clipboard?navigator.clipboard.writeText(p.asin):Promise.reject()).then(()=>b.textContent="ASIN copié",()=>b.textContent=p.asin)};
+ if($("ed"))$("ed").onclick=()=>form(p);
+ if($("rm"))$("rm").onclick=()=>{const b=$("rm");if(b.dataset.ok){mine=mine.filter(x=>x.id!==p.id);saveMine();open=null;close();refresh()}else{b.dataset.ok=1;b.textContent="Confirmer la suppression"}};
+ try{history.replaceState(null,"","#"+id)}catch(e){}}
+function close(){$("sheet").hidden=$("scrim").hidden=true;document.body.style.overflow="";const c=open&&document.querySelector(`[data-a="${CSS.escape(open)}"]`);open=null;try{history.replaceState(null,"",location.pathname)}catch(e){};if(c)c.focus()}
+
+// ---- mode gratuit : saisie manuelle
+const num=v=>{const s=String(v??"").replace(/\s| /g,"").replace(",",".").replace(/[^\d.]/g,"");return s===""?null:Number(s)};
+const asinOf=v=>{const s=String(v||"").trim();const m=s.match(/(?:\/dp\/|\/gp\/product\/|\/gp\/aw\/d\/|^)([A-Z0-9]{10})(?:[/?#]|$)/i);return m?m[1].toUpperCase():""};
+const FIELDS=[["url","Lien Amazon ou ASIN","w","text","https://www.amazon.fr/dp/…","Optionnel. L'ASIN est extrait du lien."],
+ ["title","Nom du produit *","w","text","Ex. : Organisateur de tiroir bambou",""],
+ ["price_eur","Prix de vente (€) *","","decimal","24,99",""],
+ ["sales_rank","Classement des ventes","","numeric","3 500","« Classement des meilleures ventes », en bas de la page."],
+ ["monthly_sold","Ventes par mois","","numeric","200","« 200+ achetés au cours du mois dernier » sous le titre."],
+ ["rank_avg90","Classement il y a 90 j","","numeric","6 000","Optionnel, graphique de l'extension Keepa."],
+ ["reviews","Nombre d'avis","","numeric","85",""],
+ ["rating","Note /5","","decimal","4,4",""],
+ ["new_offers","Nombre de vendeurs","","numeric","3","« Autres vendeurs sur Amazon »."],
+ ["weight_g","Poids du colis (g)","","numeric","450","« Poids de l'article » sur la page."],
+ ["brand","Marque","w","text","Generic","Laisse « Generic » si c'est sans marque."]];
+function readForm(){
+ const g=k=>$("f_"+k)?.value,p={mine:true,title:(g("title")||"").trim(),brand:(g("brand")||"").trim(),category:g("category")||"Autre",asin:asinOf(g("url")),amazon_sells:$("f_amz").checked};
+ for(const k of["price_eur","sales_rank","monthly_sold","rank_avg90","reviews","rating","new_offers","weight_g"])p[k]=num(g(k));
+ if(p.rating!=null)p.rating=Math.min(5,p.rating);return p}
+function form(edit,pre){
+ open=null;const v=edit||pre||{brand:"Generic",category:cat!=="Toutes"&&cat!==MINE?cat:D.categories[0]};
+ const val=k=>k==="url"?(v.asin||""):v[k]==null?"":String(v[k]).replace(".",",");
+ const catOpts=[...new Set([...D.categories,"Autre"])];
+ showSheet(`<span class="small muted">Mode gratuit</span><h2 id="dt">${edit?"Modifier le produit":"Analyser un produit"}</h2>
+ <p class="small muted" style="margin:0">Ouvre le produit sur Amazon.fr et recopie ces chiffres. Plus tu en remplis, plus le score est juste.</p>
+ <div class="live" aria-live="polite"><div class="ring" id="lr" style="--v:0;--c:var(--line)"><b class="num">–</b></div><div class="k">Prix d'achat max, livré<b class="num" id="lm">—</b><span id="lt"></span></div></div>
+ <form class="frm" id="frm" novalidate>
+ ${FIELDS.map(([k,l,w,t,ph,h])=>`<label class="${w}">${l}<input id="f_${k}" ${t==="text"?'type="text"':`type="text" inputmode="${t}"`} placeholder="${esc(ph)}" value="${esc(val(k))}" autocomplete="off">${h?`<small>${esc(h)}</small>`:""}</label>`).join("")}
+ <label class="w">Catégorie<select id="f_category">${catOpts.map(c=>`<option ${c===v.category?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+ <label class="ck"><input type="checkbox" id="f_amz" ${v.amazon_sells?"checked":""}> Amazon vend lui-même ce produit</label>
+ </form><p class="err" id="fe" hidden></p>
+ <div class="acts"><button class="p" id="sv" style="background:var(--ink);color:var(--bg)">${edit?"Enregistrer":"Ajouter à ma liste"}</button></div>
+ <details class="help"><summary>Où trouver ces chiffres gratuitement ?</summary><ul>
+  <li><b>Page produit Amazon.fr</b> : prix, avis, note, « achetés au cours du mois dernier », et dans « Informations complémentaires » le classement et le poids.</li>
+  <li><b>Extension Keepa gratuite</b> (Chrome, Edge) : le graphique sous chaque produit montre le classement d'il y a 90 jours.</li>
+  <li><b>Idées de produits</b> : pages « Meilleures ventes » et « Meilleures progressions » d'Amazon.fr, par catégorie.</li></ul></details>`,"f_url");
+ const upd=()=>{const p=readForm();const ok=p.price_eur>0;
+  if(!ok){$("lr").style.setProperty("--v",0);$("lr").firstChild.textContent="–";$("lm").textContent="—";$("lt").textContent="Entre au moins le prix.";return}
+  compute(p);$("lr").style.setProperty("--v",p.score);$("lr").style.setProperty("--c",color(p.score));$("lr").firstChild.textContent=Math.round(p.score);
+  $("lm").textContent=eur(p.max_buy_cost_eur);$("lt").textContent=p.sales_rank||p.monthly_sold?`Score ${p.score}/100`:"Ajoute le classement ou les ventes pour la demande."};
+ $("frm").oninput=upd;$("frm").onchange=upd;upd();
+ $("frm").onsubmit=e=>{e.preventDefault();$("sv").click()};
+ $("sv").onclick=()=>{const p=readForm();
+  const errs=[!p.title&&"le nom",!(p.price_eur>0)&&"le prix"].filter(Boolean);
+  if(errs.length){$("fe").hidden=false;$("fe").textContent="Il manque "+errs.join(" et ")+".";return}
+  p.id=edit?edit.id:"M"+Date.now().toString(36);p.added=edit?.added||new Date().toISOString();
+  if(p.asin)mine=mine.filter(x=>x.id===p.id||x.asin!==p.asin);
+  mine=edit?mine.map(x=>x.id===p.id?p:x):[p,...mine];saveMine();cat=MINE;refresh();sheet(p.id)}}
+// ---- Calendrier saisonnier : ce qui se vend en France, mois par mois (repères, pas des chiffres de ventes)
+// [famille, pourquoi, prix de vente typique €, poids g, catégorie, recherche Amazon, rayon Meilleures ventes, risque]
+const SAISON={
+ 0:[["Tapis et accessoires de yoga","Bonnes résolutions : le sport à la maison démarre en janvier.",39.99,1680,"Sports et Loisirs","tapis yoga antidérapant","sports"],
+    ["Bandes élastiques de musculation","Petites, légères, très demandées après les fêtes.",29.99,420,"Sports et Loisirs","bandes elastiques musculation","sports"],
+    ["Boîtes de rangement et organisateurs","Grand rangement de début d'année.",34.99,1120,"Cuisine et Maison","organisateur rangement tiroir","kitchen"],
+    ["Boîtes repas en verre (meal prep)","Résolutions « manger mieux » et retour au bureau.",44.99,2100,"Cuisine et Maison","boite repas verre lot","kitchen"],
+    ["Agendas et carnets de planification","Nouvelle année, nouveaux objectifs.",29.99,489,"Fournitures de bureau","planner agenda 2027","office-products"],
+    ["Plaids et bouillottes (sans électricité)","Plein hiver.",39.99,1260,"Cuisine et Maison","plaid polaire","kitchen"]],
+ 1:[["Coffrets et emballages Saint-Valentin","14 février : cadeaux et emballages.",29.99,560,"Cuisine et Maison","boite cadeau saint valentin","kitchen"],
+    ["Mini-serres et kits de semis","Les jardiniers sèment en intérieur dès février.",34.99,1260,"Jardin","mini serre semis","garden"],
+    ["Organisateurs de placard et dressing","Le rangement continue.",39.99,1400,"Cuisine et Maison","organisateur placard","kitchen"],
+    ["Accessoires de ski (housses, sacs)","Vacances d'hiver.",49.99,1819,"Sports et Loisirs","sac housse ski","sports"],
+    ["Rouleaux et balles de massage","Récupération après le sport de janvier.",29.99,700,"Sports et Loisirs","rouleau massage","sports"]],
+ 2:[["Outils de jardinage à main","Début du printemps : retour au jardin.",34.99,1260,"Jardin","kit outils jardinage","garden"],
+    ["Bacs et jardinières de balcon","Plantations de printemps.",39.99,2100,"Jardin","jardiniere balcon","garden"],
+    ["Nettoyage de printemps (microfibres, brosses)","Grand ménage de mars.",29.99,700,"Cuisine et Maison","chiffon microfibre lot","kitchen"],
+    ["Accessoires de vélo (sacoches, supports)","Reprise du vélo aux beaux jours.",39.99,979,"Sports et Loisirs","sacoche velo","sports"],
+    ["Décoration de Pâques","Pâques en mars ou avril.",29.99,560,"Cuisine et Maison","decoration paques","kitchen"]],
+ 3:[["Salon et coussins de balcon","Premières soirées dehors.",49.99,2520,"Jardin","coussin exterieur","garden"],
+    ["Arrosage (tuyaux, pistolets, goutte-à-goutte)","Le jardin a soif dès avril.",34.99,1680,"Jardin","kit goutte a goutte","garden"],
+    ["Accessoires de randonnée","Saison de la marche.",34.99,840,"Sports et Loisirs","accessoire randonnee","sports"],
+    ["Supports et sacoches de vélo","Le vélo monte encore.",39.99,979,"Sports et Loisirs","porte bagage velo","sports"]],
+ 4:[["Accessoires de barbecue","Début de la saison barbecue.",34.99,1400,"Jardin","accessoires barbecue kit","garden"],
+    ["Organisateurs de valise","Préparation des vacances.",29.99,700,"Sports et Loisirs","organisateur valise","sports"],
+    ["Cadeaux fête des mères (maison)","Fin mai en France.",39.99,979,"Cuisine et Maison","cadeau maman","kitchen"],
+    ["Accessoires de piscine (hors jouets enfant)","Ouverture des piscines.",39.99,1680,"Jardin","accessoire piscine","garden"]],
+ 5:[["Camping (lampes frontales sans batterie lithium, popotes)","Départs en camping.",34.99,1120,"Sports et Loisirs","popote camping","sports"],
+    ["Serviettes et sacs de plage","Début de l'été.",34.99,979,"Sports et Loisirs","serviette microfibre plage","sports"],
+    ["Cadeaux fête des pères (outils, BBQ)","Mi-juin.",44.99,1260,"Bricolage","coffret outils","diy"],
+    ["Glacières souples","Pique-niques et plage.",44.99,1400,"Sports et Loisirs","glaciere souple","sports"]],
+ 6:[["Organisation de voyage","Pic des vacances.",29.99,700,"Sports et Loisirs","pochette voyage","sports"],
+    ["Plage et piscine","Plein été.",34.99,979,"Sports et Loisirs","sac plage","sports"],
+    ["Accessoires de voiture pour les trajets","Longs trajets d'été.",29.99,700,"Auto et Moto","organisateur voiture","automotive"],
+    ["Fournitures scolaires (à commander)","La rentrée se vend dès fin juillet.",29.99,840,"Fournitures de bureau","fourniture scolaire lot","office-products"]],
+ 7:[["Fournitures scolaires","Rentrée de septembre.",29.99,840,"Fournitures de bureau","fourniture scolaire lot","office-products"],
+    ["Organisation du bureau et du coin devoirs","Rentrée.",34.99,1260,"Fournitures de bureau","organisateur bureau","office-products"],
+    ["Boîtes à goûter et gourdes","Rentrée et bureau.",29.99,700,"Cuisine et Maison","gourde inox","kitchen"]],
+ 8:[["Reprise du sport","Bonnes résolutions de septembre.",34.99,1120,"Sports et Loisirs","materiel fitness maison","sports"],
+    ["Cuisine d'automne (moules, plats)","Retour aux plats maison.",34.99,1400,"Cuisine et Maison","moule cuisine","kitchen"],
+    ["Organisation du bureau","Retour au travail.",34.99,1260,"Fournitures de bureau","organisateur bureau","office-products"]],
+ 9:[["Décoration d'Halloween","31 octobre.",29.99,700,"Cuisine et Maison","decoration halloween","kitchen"],
+    ["Plaids et textiles d'hiver","Premiers froids.",39.99,1260,"Cuisine et Maison","plaid","kitchen"],
+    ["Rangement des affaires d'été","Changement de saison.",34.99,1400,"Cuisine et Maison","sac rangement sous vide","kitchen"],
+    ["Préparer Noël : stock à envoyer chez Amazon","Les entrepôts saturent en novembre.",0,0,"","","" ]],
+ 10:[["Calendriers de l'Avent (non alimentaires)","Achat avant le 1er décembre.",34.99,840,"Cuisine et Maison","calendrier de l'avent","kitchen"],
+    ["Décoration de Noël","Pic de novembre à mi-décembre.",29.99,979,"Cuisine et Maison","decoration noel","kitchen"],
+    ["Emballage cadeau","Avant les fêtes.",29.99,700,"Fournitures de bureau","papier cadeau","office-products"],
+    ["Coffrets cadeaux maison","Black Friday puis Noël.",44.99,1260,"Cuisine et Maison","coffret cadeau","kitchen"]],
+ 11:[["Emballage cadeau et rubans","Dernières semaines avant Noël.",29.99,700,"Fournitures de bureau","papier cadeau","office-products"],
+    ["Art de la table des fêtes","Réveillons.",34.99,1400,"Cuisine et Maison","set de table noel","kitchen"],
+    ["Rangement de la décoration de Noël","Se vend juste après les fêtes.",34.99,1260,"Cuisine et Maison","boite rangement sapin","kitchen"],
+    ["Sport et organisation (à commander pour janvier)","Les meilleures ventes de janvier.",34.99,1120,"Sports et Loisirs","tapis yoga","sports"]]};
+const MOIS=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+let szm=null;
+function saison(){
+ const now=new Date(),m0=now.getMonth();if(szm==null)szm=(m0+1)%12; // par défaut : le mois prochain (le temps d'acheter et d'envoyer chez Amazon)
+ const amz="https://www.amazon.fr";
+ const items=SAISON[szm].filter(x=>x[2]).map(([n,why,price,w,c,q,slug])=>{const p=compute({title:n,price_eur:price,weight_g:w,reviews:0,new_offers:0,sales_rank:null});return{n,why,price,w,c,q,slug,max:p.max_buy_cost_eur,risk:p.risks.find(r=>/Certif/.test(r))}});
+ const note=SAISON[szm].find(x=>!x[2]);
+ $("saison").innerHTML=`<h2>Cette saison</h2>
+ <p>Ce qui se vend en France en <b>${MOIS[szm]}</b>. Vise le mois prochain : il faut 4 à 8 semaines pour acheter le produit et l'envoyer chez Amazon. Vends-les <b>en lot</b> (2 à 4 pièces assorties) : à moins de 25 €, les frais Amazon mangent presque toute la marge. Ouvre « Meilleures ventes » pour voir les produits qui marchent aujourd'hui, puis analyse-les.</p>
+ <div class="tabs">${[0,1,2].map(i=>(m0+i)%12).map(m=>`<button class="chip" data-m="${m}" aria-pressed="${m===szm}">${m===m0?"Maintenant":"Pour "+MOIS[m]}</button>`).join("")}</div>
+ ${note?`<p class="warn" style="color:var(--red);font-size:14px;margin-top:10px">${esc(note[0])} : ${esc(note[1])}</p>`:""}
+ <ul class="szl">${items.map((x,i)=>`<li class="szi"><h3>${esc(x.n)}</h3><p>${esc(x.why)}</p>
+  <div class="mets"><div>Prix du lot<b class="num">${eur(x.price)}</b></div><div>Poids<b class="num">${int(x.w)} g</b></div><div class="hl">Achat max<b class="num">${eur(x.max)}</b></div></div>
+  ${x.risk?`<div class="warn">${esc(x.risk)}</div>`:""}
+  <div class="lk"><a class="p" href="${amz}/gp/bestsellers/${x.slug}" target="_blank" rel="noopener">Meilleures ventes</a><a href="${amz}/gp/movers-and-shakers/${x.slug}" target="_blank" rel="noopener">En forte hausse</a><a href="${amz}/s?k=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">Chercher</a><button data-i="${i}">Analyser</button></div></li>`).join("")}</ul>`;
+ $("saison").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{szm=+b.dataset.m;saison()});
+ $("saison").querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=items[+b.dataset.i];form(null,{title:x.n,price_eur:x.price,weight_g:x.w,category:x.c,brand:"Generic"})});
+}
+function exportMine(){
+ const cols=["score","asin","title","brand","category","price_eur","monthly_sold","sales_rank","rank_avg90","reviews","rating","new_offers","weight_g","net_per_sale_eur","max_buy_cost_eur","risks"];
+ const q=v=>{const s=Array.isArray(v)?v.join(" | "):String(v??"");return /[;"\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
+ const csv="﻿"+[cols.join(";"),...mine.map(p=>cols.map(c=>q(c==="risks"?p.risks:p[c])).join(";"))].join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="mes-produits.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
 function how(){
- const F=D.filters,E=D.economics,W=D.weights;
- $("how").innerHTML=`<p>Données Keepa (Amazon.${D.domain.toLowerCase()}), mises à jour à chaque analyse. Filtres appliqués avant le score :</p>
+ const F=D.filters,W=D.weights;
+ $("how").innerHTML=`<p>Deux sources : les analyses Keepa automatiques (quand une clé est ajoutée dans GitHub), et les produits que tu saisis toi-même avec « + Ajouter », gratuitement. Les deux passent par le même calcul. Tes produits restent sur ton téléphone.</p>
+ <p>Repères d'un bon produit :</p>
  <table><tbody><tr><td>Prix de vente</td><td class="num">${F.price_min_eur} à ${F.price_max_eur} €</td></tr><tr><td>Classement des ventes</td><td class="num">≤ ${int(F.max_sales_rank)}</td></tr><tr><td>Ventes par mois</td><td class="num">≥ ${int(F.min_monthly_sold)}</td></tr><tr><td>Avis</td><td class="num">≤ ${int(F.max_reviews)}</td></tr><tr><td>Note</td><td class="num">≥ ${F.min_rating}/5</td></tr><tr><td>Vendeurs</td><td class="num">≤ ${F.max_new_offers}</td></tr><tr><td>Poids du colis</td><td class="num">≤ ${int(F.max_package_weight_g)} g</td></tr></tbody></table>
  <p>Poids du score : ${Object.entries(W).map(([k,v])=>`${LABEL[k]||k} ${Math.round(v*100)} %`).join(" · ")}. Le score est réduit quand Amazon vend lui-même le produit ou quand la marge est trop faible.</p>
  <p>Ne copie ni photos ni textes, et ne vends aucun produit de marque : cherche l'équivalent générique chez un fabricant, sous ta propre marque.</p>
- <p><a href="data/latest.csv" download>Télécharger le CSV</a></p>`}
-function render(){kpis();cats();list();how()}
+ <p>${D.products.length?`<a href="data/latest.csv" download>CSV de l'analyse Keepa</a>`:""}${mine.length?`${D.products.length?" · ":""}<a href="#" id="exp">Exporter mes produits (CSV)</a>`:""}</p>`;
+ if($("exp"))$("exp").onclick=e=>{e.preventDefault();exportMine()}}
+function refresh(){merge();kpis();cats();list();how();saison()}
 // événements
 $("q").value=st.q;$("sort").value=st.sort;$("min").value=st.min;$("minv").textContent=st.min;
 for(const k of["safe","nobrand","noamz"])$(k).setAttribute("aria-pressed",String(st[k]));
@@ -190,11 +393,13 @@ for(const k of["safe","nobrand","noamz"])$(k).onclick=()=>{st[k]=!st[k];$(k).set
 $("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;cats();list()}};
 $("list").onclick=e=>{const c=e.target.closest("[data-a]");if(c)sheet(c.dataset.a)};
 $("list").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.a){e.preventDefault();sheet(e.target.dataset.a)}};
-$("scrim").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)close()});
+$("add").onclick=()=>form();
+$("scrim").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)close()});
+const start=()=>{refresh();const h=decodeURIComponent(location.hash.slice(1));if(h==="ajouter")form();else if(h)sheet(h)};
 fetch("data/latest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
- D=d;$("demo").hidden=!d.demo;
- $("meta").textContent=`Amazon.${d.domain.toLowerCase()} · analyse du ${new Date(d.generated_at).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})}`;
- render();const h=location.hash.slice(1);if(h)sheet(h)}).catch(()=>{$("meta").textContent="Aucune analyse disponible pour l'instant.";$("list").innerHTML=`<li class="empty">Lance une analyse depuis GitHub (bouton « Nouvelle analyse »).</li>`});
+ D={...DEFAULT,...d};$("demo").hidden=!d.demo;
+ $("meta").textContent=`Amazon.${D.domain.toLowerCase()} · ${d.demo?"exemples":"analyse Keepa du "+new Date(d.generated_at).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})}`;
+ start()}).catch(()=>{D=DEFAULT;$("meta").textContent="Mode gratuit : ajoute tes produits";$("demo").hidden=true;start()});
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
 </script>

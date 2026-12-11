@@ -57,6 +57,21 @@
   "price_fit": 0.1,
   "weight": 0.05
  },
+ "risky_keywords": [
+  "jouet",
+  "enfant",
+  "bébé",
+  "électrique",
+  "batterie",
+  "chargeur",
+  "cosmétique",
+  "crème",
+  "sérum",
+  "complément",
+  "médical",
+  "lithium",
+  "laser"
+ ],
  "products": [
   {
    "asin": "DEMO030005",

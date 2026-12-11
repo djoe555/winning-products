@@ -285,6 +285,7 @@ def write_json(rows: list[Product], path: Path, demo: bool, categories: list[str
         "filters": CFG["filters"],
         "economics": CFG["economics"],
         "weights": CFG["weights"],
+        "risky_keywords": CFG["risky_keywords"],
         "products": [asdict(p) for p in rows],
     }
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
