@@ -1,0 +1,61 @@
+﻿score;asin;title;brand;category;price_eur;monthly_sold;sales_rank;rank_avg90;reviews;rating;new_offers;weight_g;net_per_sale_eur;max_buy_cost_eur;risks;url
+80.8;DEMO030005;Lampe solaire XXL — exemple 6;Generic;Jardin;40.92;800;4288;5786;6;4.4;5;209;20.37;11.85;;https://www.amazon.fr/dp/DEMO030005
+80.0;DEMO010010;Distributeur XXL — exemple 11;;Sports et Loisirs;49.84;2000;6932;8810;13;4.4;2;1529;22.47;12.09;;https://www.amazon.fr/dp/DEMO010010
+77.7;DEMO030012;Boîte anti-dérapant — exemple 13;Brandix;Jardin;53.0;800;277;312;7;4.1;1;593;25.72;14.68;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO030012
+76.5;DEMO060020;Tapis compact — exemple 21;Generic;Fournitures de bureau;36.54;1000;9935;12199;85;4.6;5;123;17.81;10.2;;https://www.amazon.fr/dp/DEMO060020
+76.2;DEMO050009;Lampe solaire anti-dérapant — exemple 10;Generic;Auto et Moto;23.32;1000;450;713;82;4.6;4;328;9.4;4.54;;https://www.amazon.fr/dp/DEMO050009
+74.9;DEMO010002;Lampe solaire compact — exemple 3;;Sports et Loisirs;30.67;800;3343;3867;55;4.0;5;236;14.39;8.0;;https://www.amazon.fr/dp/DEMO010002
+74.7;DEMO020008;Support anti-dérapant — exemple 9;Generic;Animalerie;30.55;500;5706;8163;19;4.6;6;1166;11.22;4.86;;https://www.amazon.fr/dp/DEMO020008
+74.2;DEMO050004;Distributeur compact — exemple 5;Brandix;Auto et Moto;44.13;2000;462;694;207;4.6;2;334;21.54;12.35;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO050004
+73.7;DEMO060000;Tapis magnétique — exemple 1;HomeLux;Fournitures de bureau;36.66;1000;542;610;76;4.3;7;359;17.18;9.55;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO060000
+72.8;DEMO040005;Support anti-dérapant — exemple 6;;Bricolage;28.0;2000;20667;31301;145;4.9;6;838;11.13;5.3;;https://www.amazon.fr/dp/DEMO040005
+72.1;DEMO010021;Support pliable — exemple 22;Brandix;Sports et Loisirs;57.9;1000;4583;6616;13;4.9;9;999;28.58;16.51;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO010021
+70.5;DEMO040004;Support pliable — exemple 5;;Bricolage;30.86;800;1352;2110;152;4.7;3;1619;11.4;4.97;;https://www.amazon.fr/dp/DEMO040004
+70.5;DEMO060009;Brosse en bambou — exemple 10;;Fournitures de bureau;49.53;1000;243;360;193;4.0;2;491;24.69;14.37;;https://www.amazon.fr/dp/DEMO060009
+70.1;DEMO050002;Distributeur XXL — exemple 3;;Auto et Moto;38.62;500;7441;8495;183;4.0;1;122;19.03;10.98;;https://www.amazon.fr/dp/DEMO050002
+70.0;DEMO040017;Organisateur réglable — exemple 18;HomeLux;Bricolage;52.06;1000;7479;6994;58;4.3;3;1072;23.77;12.92;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO040017
+69.8;DEMO030003;Tapis isotherme — exemple 4;Brandix;Jardin;44.83;500;7105;9012;20;4.7;12;515;20.95;11.61;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO030003
+69.5;DEMO010015;Gourde XXL — exemple 16;;Sports et Loisirs;26.44;200;13682;19883;32;4.5;7;821;10.22;4.72;;https://www.amazon.fr/dp/DEMO010015
+69.3;DEMO020024;Gourde pliable — exemple 25;Brandix;Animalerie;32.44;200;618;663;77;4.9;1;925;13.72;6.96;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO020024
+68.9;DEMO040023;Coussin isotherme — exemple 24;;Bricolage;46.44;2000;252;222;110;4.3;2;1798;20.49;10.82;;https://www.amazon.fr/dp/DEMO040023
+68.7;DEMO060024;Boîte isotherme — exemple 25;HomeLux;Fournitures de bureau;30.49;800;2794;2410;52;4.3;4;1326;11.19;4.83;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO060024
+68.5;DEMO010024;Brosse XXL — exemple 25;;Sports et Loisirs;31.81;2000;2865;4185;257;4.7;4;663;13.36;6.73;;https://www.amazon.fr/dp/DEMO010024
+68.3;DEMO000011;Tapis anti-dérapant — exemple 12;;Cuisine et Maison;36.52;500;487;524;79;4.0;5;1822;14.7;7.1;;https://www.amazon.fr/dp/DEMO000011
+68.0;DEMO040002;Support compact — exemple 3;HomeLux;Bricolage;44.37;100;2033;2891;51;4.5;7;257;21.68;12.44;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO040002
+68.0;DEMO040021;Coussin XXL — exemple 22;;Bricolage;29.05;500;7837;6275;18;4.0;3;1395;10.35;4.29;;https://www.amazon.fr/dp/DEMO040021
+67.3;DEMO000018;Panier isotherme — exemple 19;;Cuisine et Maison;34.61;800;2962;3453;107;4.3;7;1781;13.59;6.38;;https://www.amazon.fr/dp/DEMO000018
+66.3;DEMO040006;Boîte compact — exemple 7;;Bricolage;41.13;800;2014;1739;106;4.0;6;658;18.79;10.22;;https://www.amazon.fr/dp/DEMO040006
+66.1;DEMO010018;Boîte anti-dérapant — exemple 19;Generic;Sports et Loisirs;46.26;200;237;273;147;4.7;2;122;23.48;13.85;;https://www.amazon.fr/dp/DEMO010018
+65.1;DEMO010019;Panier pliable — exemple 20;;Sports et Loisirs;26.78;300;552;582;26;4.9;7;1793;9.02;3.44;;https://www.amazon.fr/dp/DEMO010019
+65.0;DEMO010020;Tapis magnétique — exemple 21;Brandix;Sports et Loisirs;46.9;800;910;869;81;4.7;6;1867;20.76;10.99;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO010020
+65.0;DEMO060021;Organisateur XXL — exemple 22;;Fournitures de bureau;37.43;2000;12450;14704;182;4.7;9;1896;15.23;7.44;;https://www.amazon.fr/dp/DEMO060021
+64.9;DEMO050017;Support réglable — exemple 18;Brandix;Auto et Moto;19.63;2000;578;612;200;4.4;5;370;7.25;3.16;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO050017
+64.3;DEMO050018;Gourde réglable — exemple 19;Generic;Auto et Moto;33.38;800;213;335;274;4.6;5;663;14.27;7.32;;https://www.amazon.fr/dp/DEMO050018
+63.6;DEMO040000;Distributeur réglable — exemple 1;Brandix;Bricolage;49.41;500;13933;15091;132;4.9;5;1246;22.22;11.93;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO040000
+63.3;DEMO050007;Panier isotherme — exemple 8;;Auto et Moto;33.92;500;14283;18259;241;4.5;3;1018;13.19;6.12;;https://www.amazon.fr/dp/DEMO050007
+63.1;DEMO010009;Boîte en bambou — exemple 10;HomeLux;Sports et Loisirs;48.25;2000;10322;12526;268;4.8;3;1504;21.55;11.49;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO010009
+63.0;DEMO030018;Gourde pliable — exemple 19;Generic;Jardin;48.92;1000;5877;7522;191;4.0;7;1280;21.94;11.75;;https://www.amazon.fr/dp/DEMO030018
+62.7;DEMO040013;Tapis en bambou — exemple 14;HomeLux;Bricolage;37.09;100;214;160;10;4.4;7;250;18.14;10.41;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO040013
+62.6;DEMO000013;Brosse réglable — exemple 14;;Cuisine et Maison;51.09;200;1469;1822;179;4.1;3;257;25.6;14.96;;https://www.amazon.fr/dp/DEMO000013
+62.1;DEMO010007;Lampe solaire isotherme — exemple 8;;Sports et Loisirs;42.68;1000;1685;2245;230;4.7;9;869;19.7;10.81;;https://www.amazon.fr/dp/DEMO010007
+61.7;DEMO040019;Tapis magnétique — exemple 20;Brandix;Bricolage;34.34;100;22021;30202;86;4.3;12;467;15.83;8.68;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO040019
+61.5;DEMO000024;Tapis pliable — exemple 25;Generic;Cuisine et Maison;41.7;200;535;776;219;4.8;5;719;19.13;10.44;;https://www.amazon.fr/dp/DEMO000024
+61.5;DEMO020013;Panier magnétique — exemple 14;Generic;Animalerie;31.55;200;483;518;201;4.6;1;874;13.2;6.63;;https://www.amazon.fr/dp/DEMO020013
+61.4;DEMO000017;Organisateur XXL — exemple 18;;Cuisine et Maison;57.46;1000;6578;9174;187;4.2;6;1851;26.92;14.95;;https://www.amazon.fr/dp/DEMO000017
+61.2;DEMO040018;Distributeur isotherme — exemple 19;Generic;Bricolage;50.72;1000;5210;5033;140;4.8;11;227;26.09;15.52;;https://www.amazon.fr/dp/DEMO040018
+61.1;DEMO030023;Coussin en bambou — exemple 24;;Jardin;53.74;800;19466;14356;116;4.9;3;948;26.15;14.95;;https://www.amazon.fr/dp/DEMO030023
+60.7;DEMO050020;Lampe solaire réglable — exemple 21;HomeLux;Auto et Moto;53.45;300;26333;35122;141;4.3;6;1676;24.58;13.44;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO050020
+60.4;DEMO010003;Distributeur compact — exemple 4;Generic;Sports et Loisirs;37.7;800;3434;4899;278;4.8;8;1155;15.39;7.54;;https://www.amazon.fr/dp/DEMO010003
+60.4;DEMO060023;Boîte pliable — exemple 24;HomeLux;Fournitures de bureau;58.92;500;7216;7637;124;4.1;6;1227;27.77;15.5;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO060023
+60.2;DEMO060002;Lampe solaire compact — exemple 3;Brandix;Fournitures de bureau;53.15;500;206;329;219;4.6;6;1482;24.4;13.33;Marque « Brandix » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO060002
+60.2;DEMO060004;Organisateur anti-dérapant — exemple 5;HomeLux;Fournitures de bureau;22.73;1000;18820;21211;179;4.5;11;379;9.06;4.32;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO060004
+60.0;DEMO030021;Support en bambou — exemple 22;Generic;Jardin;20.49;300;8355;11514;256;4.6;2;451;7.75;3.48;;https://www.amazon.fr/dp/DEMO030021
+59.8;DEMO050005;Gourde pliable — exemple 6;Generic;Auto et Moto;50.06;200;8699;9058;92;4.8;9;740;24.0;13.57;;https://www.amazon.fr/dp/DEMO050005
+59.6;DEMO000016;Lampe solaire XXL — exemple 17;HomeLux;Cuisine et Maison;57.29;2000;334;342;275;4.3;1;1537;26.82;14.88;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO000016
+59.5;DEMO050000;Boîte XXL — exemple 1;;Auto et Moto;41.28;1000;221;324;248;4.8;10;1676;17.48;8.88;;https://www.amazon.fr/dp/DEMO050000
+59.4;DEMO010013;Boîte anti-dérapant — exemple 14;Generic;Sports et Loisirs;37.16;500;22435;16450;133;4.0;6;1144;15.08;7.33;;https://www.amazon.fr/dp/DEMO010013
+59.3;DEMO040009;Distributeur compact — exemple 10;;Bricolage;39.27;200;1237;1577;163;4.4;9;1380;16.31;8.13;;https://www.amazon.fr/dp/DEMO040009
+59.0;DEMO060001;Brosse compact — exemple 2;;Fournitures de bureau;55.81;1000;3356;4955;311;4.8;3;1126;25.96;14.33;;https://www.amazon.fr/dp/DEMO060001
+58.8;DEMO010006;Brosse anti-dérapant — exemple 7;;Sports et Loisirs;33.32;500;399;424;268;4.6;3;1117;12.84;5.9;;https://www.amazon.fr/dp/DEMO010006
+58.4;DEMO040024;Distributeur XXL — exemple 25;HomeLux;Bricolage;31.79;100;236;255;177;4.5;5;391;14.34;7.72;Marque « HomeLux » : ne pas copier, trouver un produit générique équivalent;https://www.amazon.fr/dp/DEMO040024
+58.3;DEMO060010;Boîte XXL — exemple 11;Generic;Fournitures de bureau;41.08;200;402;513;294;4.6;1;983;18.76;10.21;;https://www.amazon.fr/dp/DEMO060010

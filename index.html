@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winning Products</title>
+<meta name="description" content="Les produits gagnants d'Amazon.fr : demande, concurrence, marge et prix d'achat maximum.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Winning">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un tableau de bord d'acheteur, net et rapide
+   IDEA: le tableau des départs d'une gare : on lit, on décide
+   PICTURE: la liste classée des produits, score en tête
+   COLOUR/TYPE: blanc, noir, rouge signal, un gris ; Archivo large
+   LAYOUT: une colonne au téléphone, filtres collés en haut, fiche détaillée qui monte du bas */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#0e0e0e,#f2f2f0);--muted:light-dark(#5f6166,#a2a4a8);--line:light-dark(#e3e3e3,#26282b);--soft:light-dark(#f5f5f3,#17181a);--red:light-dark(#e4002b,#ff4d63);--ok:light-dark(#0a7a45,#46d08f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;line-height:1.05;font-stretch:112%;font-weight:800;text-wrap:balance}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(4.5vw,16px)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.muted{color:var(--muted)}.small{font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-top:6px solid var(--ink);padding-top:max(14px,env(safe-area-inset-top))}
+.top .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:14px}
+.top h1{font-size:clamp(30px,7vw,46px);letter-spacing:-.01em}
+.top h1 span{color:var(--red)}
+.top p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.run{flex:none;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px}
+.demo{background:#fff1b8;color:#3d3200;padding:10px 0;font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.kpis div{padding:14px 12px;border-inline-end:1px solid var(--line)}.kpis div:last-child{border:0}
+.kpis b{display:block;font-size:clamp(24px,6vw,38px);font-stretch:112%;line-height:1.05}
+.kpis span{font-size:12.5px;color:var(--muted)}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(2){border:0}.kpis div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<header class="top"><div class="wrap"><div><h1>Winning <span>Products</span></h1><p id="meta">Chargement…</p></div><a class="run" id="run" href="#" target="_blank" rel="noopener">Nouvelle analyse</a></div></header>
+<div class="demo" id="demo" hidden><div class="wrap">Données de démonstration : ajoute ta clé Keepa dans GitHub pour lancer de vraies analyses.</div></div>
+<div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 0}
+.row{display:flex;gap:8px;align-items:center}
+.search{flex:1;min-height:46px;border:1px solid var(--line);background:var(--soft);padding:0 14px;border-radius:0}
+.sel{min-height:46px;border:1px solid var(--line);background:var(--bg);padding:0 10px;max-width:46%}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:10px}
+.chip{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+.chip.t[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.range{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--muted)}
+.range input{flex:1;accent-color:var(--red)}
+</style>
+<div class="bar"><div class="wrap">
+  <div class="row"><input class="search" id="q" type="search" placeholder="Rechercher un produit, un ASIN…" aria-label="Rechercher"><select class="sel" id="sort" aria-label="Trier par">
+    <option value="score">Meilleur score</option><option value="monthly_sold">Plus vendus</option><option value="max_buy_cost_eur">Plus de marge</option><option value="reviews">Moins d'avis</option><option value="price_eur">Prix croissant</option></select></div>
+  <div class="chips" id="cats"></div>
+  <div class="chips"><button class="chip t" id="safe" aria-pressed="false">Sans risque</button><button class="chip t" id="nobrand" aria-pressed="false">Sans marque</button><button class="chip t" id="noamz" aria-pressed="false">Amazon absent</button></div>
+  <label class="range">Score min. <input type="range" id="min" min="0" max="90" step="5" value="0"><b class="num" id="minv">0</b></label>
+</div></div>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.card:hover h3{text-decoration:underline}
+.ring{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--line) 0)}
+.ring b{width:46px;height:46px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:17px;font-stretch:112%}
+.card h3{font-size:17.5px;font-weight:700;font-stretch:100%;line-height:1.3}
+.card .sub{font-size:13px;color:var(--muted);margin-top:3px}
+.mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.mets div{font-size:12px;color:var(--muted)}.mets b{display:block;font-size:16px;color:var(--ink)}
+.mets .hl b{color:var(--ok)}
+@media(max-width:430px){.mets{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:12px;border:1px solid var(--red);color:var(--red);padding:2px 8px}
+.empty{padding:40px 0;color:var(--muted);text-align:center}
+.count{font-size:14px;color:var(--muted);padding:14px 0 0}
+</style>
+<main class="wrap"><p class="count" id="count"></p><ol class="list" id="list"></ol></main>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-height:88vh;overflow:auto;background:var(--bg);border-top:6px solid var(--ink);padding:22px max(4.5vw,16px) calc(26px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+.sheet h2{font-size:24px;font-stretch:100%;line-height:1.25;margin:10px 0 6px}
+.x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--ink)}
+.sec{margin-top:22px}.sec h3{font-size:15px;text-transform:none;margin-bottom:8px}
+.pb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.pb i{display:block;height:8px;background:var(--line);position:relative}.pb i u{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.eco{width:100%;border-collapse:collapse;font-size:15px}.eco td{padding:8px 0;border-bottom:1px solid var(--line)}.eco td:last-child{text-align:right}
+.eco tr.tot td{font-weight:800;border-bottom:2px solid var(--ink)}.eco tr.key td{color:var(--ok);font-weight:800;font-size:18px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.acts a,.acts button{min-height:46px;padding:0 18px;display:inline-flex;align-items:center;border:1px solid var(--ink);background:var(--bg);text-decoration:none;font-weight:700;cursor:pointer;font-size:15px}
+.acts a.p{background:var(--ink);color:var(--bg)}
+</style>
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="dt" hidden></section>
+
+<style>
+.how{border-top:6px solid var(--ink);margin-top:40px;padding:26px 0 calc(40px + env(safe-area-inset-bottom))}
+.how h2{font-size:26px;margin-bottom:14px}.how p{margin:8px 0;color:var(--muted);font-size:15px;max-width:70ch}
+.how table{border-collapse:collapse;font-size:14px;margin-top:10px}.how td{padding:6px 18px 6px 0;border-bottom:1px solid var(--line)}
+</style>
+<footer class="wrap how"><h2>Comment c'est calculé</h2><div id="how"></div></footer>
+
+<script>
+{
+const REPO="djoe555/winning-products";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=(v,d=2)=>Number(v).toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d}).replace(/ | /g," ")+" €";
+const int=v=>v==null?"—":Number(v).toLocaleString("fr-FR").replace(/ | /g," ");
+const LABEL={demand:"Demande",trend:"Tendance",competition:"Concurrence",sellers:"Vendeurs",price_fit:"Prix",weight:"Poids"};
+let D=null,cat="Toutes",open=null;
+const st={q:"",sort:"score",safe:false,nobrand:false,noamz:false,min:0};
+try{Object.assign(st,JSON.parse(localStorage.getItem("wp-filters")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("wp-filters",JSON.stringify(st))}catch(e){}};
+const branded=p=>p.brand&&!/^(generic|générique|sans marque|unbranded)$/i.test(p.brand);
+const color=s=>s>=75?"var(--ok)":s>=60?"var(--ink)":"var(--red)";
+$("run").href=`https://github.com/${REPO}/actions/workflows/analyse.yml`;
+
+function rows(){
+ const q=st.q.trim().toLowerCase();
+ let r=D.products.filter(p=>(cat==="Toutes"||p.category===cat)&&p.score>=st.min&&(!st.safe||!p.risks.length)&&(!st.nobrand||!branded(p))&&(!st.noamz||!p.amazon_sells)&&(!q||p.title.toLowerCase().includes(q)||p.asin.toLowerCase().includes(q)));
+ const k=st.sort,asc=k==="reviews"||k==="price_eur";
+ return r.sort((a,b)=>((a[k]??-1)-(b[k]??-1))*(asc?1:-1))}
+function kpis(){
+ const P=D.products,top=P.slice().sort((a,b)=>b.score-a.score).slice(0,10),avg=top.reduce((s,p)=>s+p.score,0)/(top.length||1);
+ $("kpis").innerHTML=[[P.length,"produits retenus"],[Math.round(avg),"score moyen du top 10"],[eur(Math.max(0,...P.map(p=>p.max_buy_cost_eur)),0),"meilleur prix d'achat max"],[P.filter(p=>!p.risks.length).length,"sans aucun risque"]].map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join("")}
+function cats(){
+ const cs=["Toutes",...new Set(D.products.map(p=>p.category))];
+ $("cats").innerHTML=cs.map(c=>`<button class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(c)}</button>`).join("")}
+function list(){
+ const r=rows();$("count").textContent=`${r.length} produit${r.length>1?"s":""}`;
+ $("list").innerHTML=r.length?r.map((p,i)=>`<li class="card" data-a="${esc(p.asin)}" tabindex="0" role="button" aria-label="${esc(p.title)}, score ${p.score}">
+  <div class="ring" style="--v:${p.score};--c:${color(p.score)}"><b class="num">${Math.round(p.score)}</b></div>
+  <div><h3>${esc(p.title)}</h3><div class="sub">${esc(p.category)} · ${esc(branded(p)?p.brand:"sans marque")} · ${esc(p.asin)}</div>
+  <div class="mets"><div>Prix<b class="num">${eur(p.price_eur)}</b></div><div>Ventes/mois<b class="num">${int(p.monthly_sold)}</b></div><div>Avis<b class="num">${int(p.reviews)}</b></div><div class="hl">Achat max<b class="num">${eur(p.max_buy_cost_eur)}</b></div></div>
+  ${p.risks.length?`<div class="tags">${p.risks.map(x=>`<span class="tag">${esc(x.split(" :")[0])}</span>`).join("")}</div>`:""}</div></li>`).join(""):`<li class="empty">Aucun produit avec ces filtres.</li>`}
+function sheet(asin){
+ const p=D.products.find(x=>x.asin===asin);if(!p)return;open=asin;const E=D.economics;
+ const ht=p.price_eur/(1+E.vat_rate),com=p.price_eur*E.referral_fee_rate,ads=p.price_eur*E.ads_rate,mg=ht*E.target_margin_rate;
+ const amz=D.domain==="FR"?"www.amazon.fr":"www.amazon.com";
+ $("sheet").innerHTML=`<button class="x" id="x" aria-label="Fermer">×</button>
+ <span class="small muted">${esc(p.category)} · ${esc(p.asin)}</span><h2 id="dt">${esc(p.title)}</h2>
+ <div class="small muted">Classement ${int(p.sales_rank)}${p.rank_avg90?` (il y a 90 j : ${int(p.rank_avg90)})`:""} · note ${p.rating}/5 · ${int(p.reviews)} avis · ${p.new_offers} vendeur(s) · ${p.weight_g?int(p.weight_g)+" g":"poids inconnu"}</div>
+ <div class="sec"><h3>Score ${p.score}/100</h3>${Object.entries(p.parts).map(([k,v])=>`<div class="pb"><span>${LABEL[k]||k}</span><i><u style="width:${Math.round(v*100)}%"></u></i><span class="num">${Math.round(v*100)}</span></div>`).join("")}${p.amazon_sells?`<p class="small" style="color:var(--red)">Score réduit : Amazon vend ce produit.</p>`:""}</div>
+ <div class="sec"><h3>Ce qu'il te reste sur une vente</h3><table class="eco"><tbody>
+  <tr><td>Prix de vente TTC</td><td class="num">${eur(p.price_eur)}</td></tr>
+  <tr><td>TVA (${Math.round(E.vat_rate*100)} %)</td><td class="num">− ${eur(p.price_eur-ht)}</td></tr>
+  <tr><td>Commission Amazon (≈ ${Math.round(E.referral_fee_rate*100)} %)</td><td class="num">− ${eur(com)}</td></tr>
+  <tr><td>Frais d'expédition Amazon (FBA)</td><td class="num">− ${eur(p.fba_fee_eur)}</td></tr>
+  <tr><td>Publicité (${Math.round(E.ads_rate*100)} %)</td><td class="num">− ${eur(ads)}</td></tr>
+  <tr class="tot"><td>Reste avant achat du produit</td><td class="num">${eur(p.net_per_sale_eur)}</td></tr>
+  <tr><td>Ta marge visée (${Math.round(E.target_margin_rate*100)} % du HT)</td><td class="num">− ${eur(mg)}</td></tr>
+  <tr class="key"><td>Prix d'achat maximum, livré</td><td class="num">${eur(p.max_buy_cost_eur)}</td></tr></tbody></table>
+  <p class="small muted">Estimation : vérifie les frais exacts avec le calculateur FBA d'Amazon Seller Central.</p></div>
+ ${p.risks.length?`<div class="sec"><h3>Points d'attention</h3>${p.risks.map(r=>`<p class="small" style="color:var(--red);margin:4px 0">• ${esc(r)}</p>`).join("")}</div>`:""}
+ <div class="acts"><a class="p" href="https://${amz}/dp/${encodeURIComponent(p.asin)}" target="_blank" rel="noopener">Voir sur Amazon</a><button id="cp">Copier l'ASIN</button></div>`;
+ $("sheet").hidden=$("scrim").hidden=false;document.body.style.overflow="hidden";$("x").focus();
+ $("x").onclick=close;$("cp").onclick=()=>{const b=$("cp");(navigator.clipboard?navigator.clipboard.writeText(p.asin):Promise.reject()).then(()=>b.textContent="ASIN copié",()=>b.textContent=p.asin)};
+ try{history.replaceState(null,"","#"+asin)}catch(e){}}
+function close(){$("sheet").hidden=$("scrim").hidden=true;document.body.style.overflow="";const c=document.querySelector(`[data-a="${open}"]`);open=null;try{history.replaceState(null,"",location.pathname)}catch(e){};if(c)c.focus()}
+function how(){
+ const F=D.filters,E=D.economics,W=D.weights;
+ $("how").innerHTML=`<p>Données Keepa (Amazon.${D.domain.toLowerCase()}), mises à jour à chaque analyse. Filtres appliqués avant le score :</p>
+ <table><tbody><tr><td>Prix de vente</td><td class="num">${F.price_min_eur} à ${F.price_max_eur} €</td></tr><tr><td>Classement des ventes</td><td class="num">≤ ${int(F.max_sales_rank)}</td></tr><tr><td>Ventes par mois</td><td class="num">≥ ${int(F.min_monthly_sold)}</td></tr><tr><td>Avis</td><td class="num">≤ ${int(F.max_reviews)}</td></tr><tr><td>Note</td><td class="num">≥ ${F.min_rating}/5</td></tr><tr><td>Vendeurs</td><td class="num">≤ ${F.max_new_offers}</td></tr><tr><td>Poids du colis</td><td class="num">≤ ${int(F.max_package_weight_g)} g</td></tr></tbody></table>
+ <p>Poids du score : ${Object.entries(W).map(([k,v])=>`${LABEL[k]||k} ${Math.round(v*100)} %`).join(" · ")}. Le score est réduit quand Amazon vend lui-même le produit ou quand la marge est trop faible.</p>
+ <p>Ne copie ni photos ni textes, et ne vends aucun produit de marque : cherche l'équivalent générique chez un fabricant, sous ta propre marque.</p>
+ <p><a href="data/latest.csv" download>Télécharger le CSV</a></p>`}
+function render(){kpis();cats();list();how()}
+// événements
+$("q").value=st.q;$("sort").value=st.sort;$("min").value=st.min;$("minv").textContent=st.min;
+for(const k of["safe","nobrand","noamz"])$(k).setAttribute("aria-pressed",String(st[k]));
+$("q").oninput=()=>{st.q=$("q").value;save();list()};
+$("sort").onchange=()=>{st.sort=$("sort").value;save();list()};
+$("min").oninput=()=>{st.min=+$("min").value;$("minv").textContent=st.min;save();list()};
+for(const k of["safe","nobrand","noamz"])$(k).onclick=()=>{st[k]=!st[k];$(k).setAttribute("aria-pressed",String(st[k]));save();list()};
+$("cats").onclick=e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;cats();list()}};
+$("list").onclick=e=>{const c=e.target.closest("[data-a]");if(c)sheet(c.dataset.a)};
+$("list").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.dataset.a){e.preventDefault();sheet(e.target.dataset.a)}};
+$("scrim").onclick=close;document.addEventListener("keydown",e=>{if(e.key==="Escape"&&open)close()});
+fetch("data/latest.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+ D=d;$("demo").hidden=!d.demo;
+ $("meta").textContent=`Amazon.${d.domain.toLowerCase()} · analyse du ${new Date(d.generated_at).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"short"})}`;
+ render();const h=location.hash.slice(1);if(h)sheet(h)}).catch(()=>{$("meta").textContent="Aucune analyse disponible pour l'instant.";$("list").innerHTML=`<li class="empty">Lance une analyse depuis GitHub (bouton « Nouvelle analyse »).</li>`});
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

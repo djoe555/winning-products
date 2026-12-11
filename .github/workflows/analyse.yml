@@ -1,0 +1,90 @@
+name: Analyse
+
+on:
+  schedule:
+    - cron: "23 5 * * 1"        # chaque lundi vers 6 h 23 (heure de Paris en hiver)
+  workflow_dispatch:
+    inputs:
+      categories:
+        description: "Catégories Amazon.fr séparées par des virgules (vide = celles de config.json)"
+        required: false
+        default: ""
+      top:
+        description: "Nombre de produits à garder"
+        required: false
+        default: "50"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "data/**"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: analyse
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installer
+        run: pip install -q -r requirements.txt
+
+      # Sur un simple push de code, on n'interroge pas Keepa (ça coûte des jetons),
+      # sauf s'il n'existe encore aucun résultat.
+      - name: Analyser Amazon.fr (Keepa)
+        if: github.event_name != 'push' || hashFiles('data/latest.json') == ''
+        env:
+          KEEPA_API_KEY: ${{ secrets.KEEPA_API_KEY }}
+          CATS: ${{ inputs.categories }}
+          TOP: ${{ inputs.top || '50' }}
+        run: |
+          if [ -n "$CATS" ]; then
+            python finder.py --auto --top "$TOP" --categories "$CATS"
+          else
+            python finder.py --auto --top "$TOP"
+          fi
+
+      - name: Enregistrer les résultats
+        run: |
+          git config user.name "winning-bot"
+          git config user.email "winning-bot@users.noreply.github.com"
+          git add data
+          if ! git diff --cached --quiet; then
+            git commit -m "Analyse du $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin main
+          fi
+
+      - name: Assembler l'appli
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js icon-192.png icon-512.png _site/
+          cp -r data _site/
+          touch _site/.nojekyll
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

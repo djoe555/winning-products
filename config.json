@@ -1,0 +1,25 @@
+{
+  "domain": "FR",
+  "categories": ["Cuisine et Maison", "Sports et Loisirs", "Animalerie", "Jardin", "Bricolage", "Auto et Moto", "Fournitures de bureau"],
+  "filters": {
+    "price_min_eur": 15,
+    "price_max_eur": 60,
+    "max_sales_rank": 30000,
+    "min_monthly_sold": 100,
+    "max_reviews": 400,
+    "min_rating": 4.0,
+    "max_new_offers": 12,
+    "max_package_weight_g": 2000
+  },
+  "products_per_category": 100,
+  "top_n_report": 50,
+  "economics": {
+    "vat_rate": 0.20,
+    "referral_fee_rate": 0.15,
+    "fba_fee_eur_by_weight": [[250, 3.5], [500, 4.2], [1000, 5.2], [2000, 6.6], [999999, 8.5]],
+    "ads_rate": 0.10,
+    "target_margin_rate": 0.25
+  },
+  "risky_keywords": ["jouet", "enfant", "bébé", "électrique", "batterie", "chargeur", "cosmétique", "crème", "sérum", "complément", "médical", "lithium", "laser"],
+  "weights": {"demand": 0.35, "trend": 0.15, "competition": 0.25, "sellers": 0.10, "price_fit": 0.10, "weight": 0.05}
+}
